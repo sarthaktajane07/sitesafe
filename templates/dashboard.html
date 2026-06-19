@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SiteSafe Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-primary px-4">
+    <span class="navbar-brand">🏗️ SiteSafe</span>
+    <div>
+        <span class="text-white me-3">👤 {{ user }} ({{ role }})</span>
+        <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+    </div>
+</nav>
+<div class="container mt-4">
+    <h4>Dashboard</h4>
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary p-3 text-center">
+                <h2>{{ total }}</h2>
+                <p>Total Incidents</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-danger p-3 text-center">
+                <h2>{{ open_inc }}</h2>
+                <p>Open Incidents</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success p-3 text-center">
+                <h2>{{ closed_inc }}</h2>
+                <p>Closed Incidents</p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4">
+        <a href="/incident/add" class="btn btn-danger">+ Report Incident</a>
+        <a href="/incidents" class="btn btn-secondary ms-2">View All</a>
+    </div>
+    <h5 class="mt-4">Recent Incidents</h5>
+    <table class="table table-bordered mt-2">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Location</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Reported By</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for inc in incidents %}
+            <tr>
+                <td>{{ inc.title }}</td>
+                <td>{{ inc.location }}</td>
+                <td>{{ inc.severity }}</td>
+                <td>{{ inc.status }}</td>
+                <td>{{ inc.reported_by }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
